@@ -1,0 +1,763 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Validation Automation</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #eef2f7;
+            color: #263445;
+        }
+
+        header {
+            background: #17365d;
+            color: white;
+            text-align: center;
+            padding: 35px 20px;
+        }
+
+        header h1 {
+            margin: 0 0 12px;
+            font-size: 30px;
+        }
+
+        header p {
+            margin: 0;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 35px auto;
+            padding: 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .forms {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 22px;
+        }
+
+        .form-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,.08);
+        }
+
+        .form-card h2 {
+            color: #17365d;
+            margin-top: 0;
+        }
+
+        .form-card p {
+            line-height: 1.6;
+            color: #596579;
+            min-height: 65px;
+        }
+
+        .security {
+            display: inline-block;
+            background: #e8eef8;
+            color: #174ea6;
+            padding: 6px 10px;
+            border-radius: 5px;
+            font-size: 13px;
+        }
+
+        .open-btn {
+            display: block;
+            text-align: center;
+            background: #174ea6;
+            color: white;
+            padding: 12px;
+            text-decoration: none;
+            border-radius: 6px;
+            margin-top: 18px;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+            font-size: 15px;
+        }
+
+        .open-btn:hover {
+            background: #103875;
+        }
+
+        .open-btn:disabled {
+            background: #7b8794;
+            cursor: not-allowed;
+            opacity: 0.8;
+        }
+
+        .scanner-section,
+        .internal-test-section {
+            background: white;
+            margin-top: 35px;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,.08);
+        }
+
+        .scanner-section h2,
+        .internal-test-section h2 {
+            color: #17365d;
+        }
+
+        .scanner-input {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .scanner-input input {
+            flex: 1;
+            min-width: 220px;
+            padding: 13px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        .scanner-input button {
+            width: auto;
+            margin: 0;
+            min-width: 160px;
+        }
+
+        #status,
+        #internalStatus {
+            margin-top: 18px;
+            font-weight: bold;
+        }
+
+        #results,
+        #internalResults {
+            margin-top: 25px;
+            overflow-x: auto;
+        }
+
+        .summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        .summary div {
+            background: #eef2f7;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .summary strong {
+            display: block;
+            font-size: 24px;
+            margin-top: 8px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background: white;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: left;
+            word-break: break-word;
+        }
+
+        th {
+            background: #17365d;
+            color: white;
+        }
+
+        .pass {
+            color: green;
+            font-weight: bold;
+        }
+
+        .fail {
+            color: red;
+            font-weight: bold;
+        }
+
+        #internalOutput {
+            background: #101820;
+            color: #e6edf3;
+            padding: 16px;
+            border-radius: 8px;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            max-height: 420px;
+            overflow-y: auto;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: #17365d;
+            color: white;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Form Validation Automation System</h1>
+    <p>Selenium WebDriver and Java Based Testing Project</p>
+</header>
+
+<div class="container">
+
+    <div class="section-title">
+        <h2>Available Application Forms</h2>
+        <p>Select a form to open and test its validation features.</p>
+    </div>
+
+    <div class="forms">
+
+        <div class="form-card">
+            <h2>Bank Loan Application</h2>
+            <span class="security">High Security</span>
+            <p>Test applicant details, PAN format, income,
+                loan amount, OTP and document verification.</p>
+            <a href="bank-loan.html" class="open-btn">Open Loan Form</a>
+        </div>
+
+        <div class="form-card">
+            <h2>University Admission</h2>
+            <span class="security">Medium Security</span>
+            <p>Validate student details, academic marks,
+                eligibility and document verification.</p>
+            <a href="university-admission.html" class="open-btn">Open Admission Form</a>
+        </div>
+
+        <div class="form-card">
+            <h2>Visa Application</h2>
+            <span class="security">Very High Security</span>
+            <p>Test passport details, travel dates,
+                applicant information and demo verification.</p>
+            <a href="visa-application.html" class="open-btn">Open Visa Form</a>
+        </div>
+
+        <div class="form-card">
+            <h2>Passport Application</h2>
+            <span class="security">Very High Security</span>
+            <p>Validate personal information, address,
+                identity documents and demo biometric verification.</p>
+            <a href="passport-application.html" class="open-btn">Open Passport Form</a>
+        </div>
+
+        <div class="form-card">
+            <h2>Student Registration</h2>
+            <span class="security">Basic Security</span>
+            <p>Test registration details, email, password,
+                mobile number and input security.</p>
+            <a href="registration.html" class="open-btn">Open Registration Form</a>
+        </div>
+
+    </div>
+
+    <!-- Internal TestNG Suite Runner -->
+
+    <section class="internal-test-section">
+
+        <h2>Internal Application Testing</h2>
+
+        <span class="security">TestNG Automation Suite</span>
+
+        <p>
+            Run the existing automated tests for the five demo forms
+            and dashboard. Tests start only when you click the button.
+        </p>
+
+        <div class="scanner-input">
+
+            <button
+                    id="runInternalTestsButton"
+                    class="open-btn"
+                    type="button"
+                    onclick="runInternalTests()">
+
+                Run All Internal Tests
+
+            </button>
+
+        </div>
+
+        <p id="internalStatus" aria-live="polite"></p>
+
+        <div id="internalResults"></div>
+
+    </section>
+
+    <!-- External Website Scanner -->
+
+    <section class="scanner-section">
+
+        <h2>External Website Form Scanner</h2>
+
+        <span class="security">Universal External Testing</span>
+
+        <p>
+            Enter an authorized HTTPS website URL to scan its visible
+            form fields and inspect declared HTML validation constraints.
+        </p>
+
+        <div class="scanner-input">
+
+            <input
+                    type="url"
+                    id="websiteUrl"
+                    placeholder="https://example.com"
+                    autocomplete="url"
+            >
+
+            <button class="open-btn" onclick="scanWebsite()">
+                Scan Website
+            </button>
+
+        </div>
+
+        <p id="status"></p>
+
+        <div id="results"></div>
+
+    </section>
+
+</div>
+
+<footer>
+    <p>Form Validation Automation Project | Java + Selenium + TestNG</p>
+    <p>Academic Demonstration Project</p>
+</footer>
+
+<script>
+
+    // ==========================================
+    // INTERNAL TESTNG AUTOMATION
+    // ==========================================
+
+    async function runInternalTests() {
+
+        const button = document.getElementById("runInternalTestsButton");
+        const status = document.getElementById("internalStatus");
+        const results = document.getElementById("internalResults");
+
+        button.disabled = true;
+        button.textContent = "Running Tests...";
+
+        status.textContent =
+            "Internal TestNG suite is running. Please wait...";
+
+        status.style.color = "#174ea6";
+
+        results.innerHTML = "";
+
+        try {
+
+            const response = await fetch("/api/internal-tests", {
+                method: "POST"
+            });
+
+            const report = await response.json();
+
+            displayInternalTestReport(report);
+
+            if (!response.ok || !report.success) {
+
+                throw new Error(
+                    report.error || "Some internal tests failed."
+                );
+
+            }
+
+            status.textContent =
+                "Internal test execution completed successfully.";
+
+            status.style.color = "green";
+
+        } catch (error) {
+
+            status.textContent =
+                "Test execution issue: " + error.message;
+
+            status.style.color = "red";
+
+        } finally {
+
+            button.disabled = false;
+
+            button.textContent = "Run All Internal Tests";
+
+        }
+    }
+
+
+    // ==========================================
+    // DISPLAY INTERNAL TEST REPORT
+    // ==========================================
+
+    function displayInternalTestReport(report) {
+
+        const results = document.getElementById("internalResults");
+
+        const tests = Number(report.tests || 0);
+        const passed = Number(report.passed || 0);
+        const failures = Number(report.failures || 0);
+        const errors = Number(report.errors || 0);
+        const skipped = Number(report.skipped || 0);
+        const duration = Number(report.durationSeconds || 0);
+
+        let html = `
+
+            <h3>Internal TestNG Execution Report</h3>
+
+            <div class="summary">
+
+                <div>
+                    Total Tests
+                    <strong>${tests}</strong>
+                </div>
+
+                <div>
+                    Passed
+                    <strong class="pass">${passed}</strong>
+                </div>
+
+                <div>
+                    Failures
+                    <strong class="fail">${failures}</strong>
+                </div>
+
+                <div>
+                    Errors
+                    <strong class="fail">${errors}</strong>
+                </div>
+
+                <div>
+                    Skipped
+                    <strong>${skipped}</strong>
+                </div>
+
+                <div>
+                    Duration
+                    <strong>${duration}s</strong>
+                </div>
+
+            </div>
+
+        `;
+
+        if (report.output) {
+
+            html += `
+
+                <h3>Execution Output</h3>
+
+                <pre id="internalOutput"></pre>
+
+            `;
+
+        } else if (report.error) {
+
+            html += `
+                <p class="fail">${escapeHTML(report.error)}</p>
+            `;
+
+        }
+
+        results.innerHTML = html;
+
+        const outputElement =
+            document.getElementById("internalOutput");
+
+        if (outputElement) {
+
+            outputElement.textContent = report.output;
+
+        }
+
+    }
+
+
+    // ==========================================
+    // EXTERNAL WEBSITE SCANNER
+    // ==========================================
+
+    async function scanWebsite() {
+
+        const url =
+            document.getElementById("websiteUrl").value.trim();
+
+        const status =
+            document.getElementById("status");
+
+        const results =
+            document.getElementById("results");
+
+        results.innerHTML = "";
+
+        if (!url) {
+
+            status.textContent =
+                "Please enter a website URL.";
+
+            status.style.color = "red";
+
+            return;
+        }
+
+        try {
+
+            const parsedUrl = new URL(url);
+
+            if (parsedUrl.protocol !== "https:") {
+
+                status.textContent =
+                    "Only HTTPS websites are allowed.";
+
+                status.style.color = "red";
+
+                return;
+            }
+
+        } catch (error) {
+
+            status.textContent =
+                "Please enter a valid website URL.";
+
+            status.style.color = "red";
+
+            return;
+        }
+
+        status.textContent =
+            "Scanning website... Please wait.";
+
+        status.style.color = "#174ea6";
+
+        try {
+
+            const response = await fetch("/api/external-scan", {
+
+                method: "POST",
+
+                headers: {
+                    "Content-Type":
+                        "application/x-www-form-urlencoded"
+                },
+
+                body: new URLSearchParams({
+                    url: url
+                })
+
+            });
+
+            const report = await response.json();
+
+            if (!response.ok || !report.success) {
+
+                throw new Error(
+                    report.error || "Website scanning failed."
+                );
+
+            }
+
+            status.textContent =
+                "Website scan completed successfully.";
+
+            status.style.color = "green";
+
+            displayReport(report);
+
+        } catch (error) {
+
+            status.textContent =
+                "Error: " + error.message;
+
+            status.style.color = "red";
+
+        }
+
+    }
+
+
+    // ==========================================
+    // DISPLAY EXTERNAL SCAN REPORT
+    // ==========================================
+
+    function displayReport(report) {
+
+        const results =
+            document.getElementById("results");
+
+        let html = `
+
+            <h2>External Website Scan Report</h2>
+
+            <p>
+                <strong>Website:</strong>
+                ${escapeHTML(report.website || "")}
+            </p>
+
+            <p>
+                <strong>Page Title:</strong>
+                ${escapeHTML(report.title || "")}
+            </p>
+
+            <div class="summary">
+
+                <div>
+                    Total Fields
+                    <strong>${report.totalFields}</strong>
+                </div>
+
+                <div>
+                    Passed
+                    <strong>${report.passed}</strong>
+                </div>
+
+                <div>
+                    Failed
+                    <strong>${report.failed}</strong>
+                </div>
+
+                <div>
+                    Skipped
+                    <strong>${report.skipped}</strong>
+                </div>
+
+            </div>
+
+        `;
+
+        if (!report.fields || report.fields.length === 0) {
+
+            html +=
+                "<p>No visible eligible form fields were found.</p>";
+
+            results.innerHTML = html;
+
+            return;
+        }
+
+        html += `
+
+            <h3>Field Validation Details</h3>
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>Field</th>
+                        <th>Type</th>
+                        <th>Name</th>
+                        <th>ID</th>
+                        <th>Required</th>
+                        <th>Min Length</th>
+                        <th>Max Length</th>
+                        <th>Status</th>
+                        <th>Issue</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+        `;
+
+        report.fields.forEach(field => {
+
+            const statusClass =
+                field.status === "PASS" ? "pass" : "fail";
+
+            html += `
+
+                <tr>
+
+                    <td>${escapeHTML(field.tag || "")}</td>
+
+                    <td>${escapeHTML(field.type || "")}</td>
+
+                    <td>${escapeHTML(field.name || "")}</td>
+
+                    <td>${escapeHTML(field.id || "")}</td>
+
+                    <td>${field.required ? "Yes" : "No"}</td>
+
+                    <td>${escapeHTML(field.minLength || "-")}</td>
+
+                    <td>${escapeHTML(field.maxLength || "-")}</td>
+
+                    <td class="${statusClass}">
+                        ${escapeHTML(field.status || "")}
+                    </td>
+
+                    <td>${escapeHTML(field.issue || "-")}</td>
+
+                </tr>
+
+            `;
+
+        });
+
+        html += `
+
+                </tbody>
+
+            </table>
+
+        `;
+
+        results.innerHTML = html;
+
+    }
+
+
+    // ==========================================
+    // HTML OUTPUT ESCAPING
+    // ==========================================
+
+    function escapeHTML(value) {
+
+        return String(value).replace(/[&<>"']/g, character => ({
+
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+
+        })[character]);
+
+    }
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,220 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Bank Loan Application</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef2f7;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 550px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            color: #17365d;
+        }
+
+        label {
+            display: block;
+            margin-top: 14px;
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 6px;
+            box-sizing: border-box;
+        }
+
+        .checkbox {
+            width: auto;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 20px;
+            background: #174ea6;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        #result {
+            margin-top: 18px;
+            font-weight: bold;
+        }
+
+        .success {
+            color: green;
+        }
+
+        .error {
+            color: red;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Bank Loan Application</h2>
+
+    <form id="loanForm" novalidate>
+
+        <label>Applicant Name</label>
+        <input type="text" id="applicantName"
+               placeholder="Enter full name">
+
+        <label>PAN Number</label>
+        <input type="text" id="pan"
+               maxlength="10" placeholder="ABCDE1234F">
+
+        <label>Mobile Number</label>
+        <input type="text" id="phone"
+               maxlength="10" placeholder="10 digit mobile">
+
+        <label>Monthly Income (INR)</label>
+        <input type="number" id="income"
+               placeholder="Enter monthly income">
+
+        <label>Loan Amount (INR)</label>
+        <input type="number" id="loanAmount"
+               placeholder="Enter loan amount">
+
+        <label>Identity Verification</label>
+        <select id="identityStatus">
+            <option value="pending">Not Verified</option>
+            <option value="verified">Verified (Demo)</option>
+        </select>
+
+        <label>Income Document Verification</label>
+        <select id="documentStatus">
+            <option value="pending">Not Verified</option>
+            <option value="verified">Verified (Demo)</option>
+        </select>
+
+        <label>
+            <input type="checkbox" id="otpVerified"
+                   class="checkbox">
+            Mobile OTP Verified (Demo)
+        </label>
+
+        <button type="submit">
+            Submit Loan Application
+        </button>
+
+    </form>
+
+    <div id="result" role="alert"
+         aria-live="polite"></div>
+
+</div>
+
+<script>
+
+    const form = document.getElementById("loanForm");
+    const result = document.getElementById("result");
+
+    form.addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        const name =
+            document.getElementById("applicantName").value.trim();
+
+        const pan =
+            document.getElementById("pan").value.trim().toUpperCase();
+
+        const phone =
+            document.getElementById("phone").value.trim();
+
+        const income =
+            Number(document.getElementById("income").value);
+
+        const loanAmount =
+            Number(document.getElementById("loanAmount").value);
+
+        const identity =
+            document.getElementById("identityStatus").value;
+
+        const documentStatus =
+            document.getElementById("documentStatus").value;
+
+        const otp =
+            document.getElementById("otpVerified").checked;
+
+        function reject(message) {
+            result.className = "error";
+            result.textContent = message;
+        }
+
+        if (!/^[A-Za-z][A-Za-z .'-]{2,59}$/.test(name)) {
+            reject("Error: Enter a valid applicant name.");
+            return;
+        }
+
+        if (!/^[A-Z]{5}[0-9]{4}[A-Z]$/.test(pan)) {
+            reject("Error: Invalid PAN format.");
+            return;
+        }
+
+        if (!/^[6-9][0-9]{9}$/.test(phone)) {
+            reject("Error: Invalid mobile number.");
+            return;
+        }
+
+        if (!Number.isFinite(income) || income <= 0) {
+            reject("Error: Monthly income must be positive.");
+            return;
+        }
+
+        if (!Number.isFinite(loanAmount) ||
+            loanAmount <= 0 || loanAmount > income * 60) {
+
+            reject("Error: Invalid loan amount.");
+            return;
+        }
+
+        if (identity !== "verified") {
+            reject("Error: Identity verification pending.");
+            return;
+        }
+
+        if (documentStatus !== "verified") {
+            reject("Error: Income document not verified.");
+            return;
+        }
+
+        if (!otp) {
+            reject("Error: Mobile OTP verification required.");
+            return;
+        }
+
+        result.className = "success";
+
+        result.textContent =
+            "SUCCESS: Loan application submitted successfully! (Demo)";
+
+    });
+
+</script>
+
+</body>
+</html>

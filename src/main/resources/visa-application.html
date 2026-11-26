@@ -1,0 +1,405 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visa Application Form</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef2f7;
+            margin: 0;
+            padding: 30px 15px;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.12);
+        }
+
+        h2 {
+            text-align: center;
+            color: #17365d;
+            margin-bottom: 25px;
+        }
+
+        h3 {
+            color: #174ea6;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 8px;
+            margin-top: 25px;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 11px;
+            margin-top: 6px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #174ea6;
+        }
+
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .checkbox-label input {
+            width: auto;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            margin-top: 25px;
+            background: #174ea6;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #103b80;
+        }
+
+        #result {
+            margin-top: 20px;
+            padding: 12px;
+            font-weight: bold;
+            border-radius: 5px;
+            min-height: 20px;
+        }
+
+        .success {
+            color: green;
+            background: #e8f5e9;
+        }
+
+        .error {
+            color: #c62828;
+            background: #ffebee;
+        }
+
+        .note {
+            color: #666;
+            font-size: 13px;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>International Visa Application</h2>
+
+    <form id="visaForm" novalidate>
+
+        <h3>Personal Information</h3>
+
+        <label for="applicantName">Applicant Name</label>
+        <input type="text" id="applicantName"
+               placeholder="Enter full name">
+
+        <label for="email">Email Address</label>
+        <input type="email" id="email"
+               placeholder="example@email.com">
+
+        <label for="phone">Mobile Number</label>
+        <input type="text" id="phone"
+               maxlength="10" placeholder="10 digit mobile number">
+
+        <label for="dob">Date of Birth</label>
+        <input type="date" id="dob">
+
+        <label for="nationality">Nationality</label>
+        <select id="nationality">
+            <option value="">Select nationality</option>
+            <option value="Indian">Indian</option>
+            <option value="American">American</option>
+            <option value="British">British</option>
+            <option value="Canadian">Canadian</option>
+        </select>
+
+        <h3>Passport Information</h3>
+
+        <label for="passportNumber">Passport Number</label>
+        <input type="text" id="passportNumber"
+               maxlength="8" placeholder="N1234567">
+
+        <label for="passportExpiry">Passport Expiry Date</label>
+        <input type="date" id="passportExpiry">
+
+        <h3>Travel Information</h3>
+
+        <label for="destination">Destination Country</label>
+        <select id="destination">
+            <option value="">Select destination</option>
+            <option value="Australia">Australia</option>
+            <option value="Canada">Canada</option>
+            <option value="United Kingdom">United Kingdom</option>
+            <option value="United States">United States</option>
+            <option value="Germany">Germany</option>
+        </select>
+
+        <label for="travelPurpose">Purpose of Travel</label>
+        <select id="travelPurpose">
+            <option value="">Select purpose</option>
+            <option value="Education">Education</option>
+            <option value="Tourism">Tourism</option>
+            <option value="Business">Business</option>
+            <option value="Employment">Employment</option>
+        </select>
+
+        <label for="travelDate">Travel Date</label>
+        <input type="date" id="travelDate">
+
+        <label for="returnDate">Return Date</label>
+        <input type="date" id="returnDate">
+
+        <label for="funds">Available Funds (INR)</label>
+        <input type="number" id="funds"
+               placeholder="Enter available funds">
+
+        <h3>Security Verification</h3>
+
+        <label for="identityStatus">Identity Verification</label>
+        <select id="identityStatus">
+            <option value="pending">Not Verified</option>
+            <option value="verified">Verified (Demo)</option>
+        </select>
+
+        <label for="documentStatus">Passport Document Verification</label>
+        <select id="documentStatus">
+            <option value="pending">Not Verified</option>
+            <option value="verified">Verified (Demo)</option>
+        </select>
+
+        <label for="biometricStatus">Biometric Verification</label>
+        <select id="biometricStatus">
+            <option value="pending">Not Verified</option>
+            <option value="verified">Verified (Demo)</option>
+        </select>
+
+        <label class="checkbox-label">
+            <input type="checkbox" id="otpVerified">
+            Mobile OTP Verified (Demo)
+        </label>
+
+        <label class="checkbox-label">
+            <input type="checkbox" id="declaration">
+            I declare that the information provided is correct.
+        </label>
+
+        <button type="submit">Submit Visa Application</button>
+
+    </form>
+
+    <div id="result" role="alert" aria-live="polite"></div>
+
+    <p class="note">
+        This is an educational demonstration project.
+        Identity, biometric and OTP verification are simulated.
+    </p>
+
+</div>
+
+<script>
+
+    const form = document.getElementById("visaForm");
+    const result = document.getElementById("result");
+
+    function reject(message) {
+        result.className = "error";
+        result.textContent = message;
+    }
+
+    form.addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        const name = document.getElementById("applicantName").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const phone = document.getElementById("phone").value.trim();
+        const dob = document.getElementById("dob").value;
+        const nationality = document.getElementById("nationality").value;
+
+        const passportNumber = document.getElementById("passportNumber").value.trim().toUpperCase();
+        const passportExpiry = document.getElementById("passportExpiry").value;
+
+        const destination = document.getElementById("destination").value;
+        const purpose = document.getElementById("travelPurpose").value;
+        const travelDate = document.getElementById("travelDate").value;
+        const returnDate = document.getElementById("returnDate").value;
+
+        const funds = Number(document.getElementById("funds").value);
+
+        const identity = document.getElementById("identityStatus").value;
+        const documentStatus = document.getElementById("documentStatus").value;
+        const biometric = document.getElementById("biometricStatus").value;
+
+        const otp = document.getElementById("otpVerified").checked;
+        const declaration = document.getElementById("declaration").checked;
+
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+
+        // Personal information validation
+
+        if (!/^[A-Za-z][A-Za-z .'-]{2,59}$/.test(name)) {
+            reject("Error: Enter a valid applicant name.");
+            return;
+        }
+
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            reject("Error: Invalid email address.");
+            return;
+        }
+
+        if (!/^[6-9][0-9]{9}$/.test(phone)) {
+            reject("Error: Invalid mobile number.");
+            return;
+        }
+
+        if (!dob || new Date(dob + "T00:00:00") >= today) {
+            reject("Error: Enter a valid date of birth.");
+            return;
+        }
+
+        if (!nationality) {
+            reject("Error: Please select nationality.");
+            return;
+        }
+
+        // Passport validation
+
+        if (!/^[A-Z][0-9]{7}$/.test(passportNumber)) {
+            reject("Error: Invalid passport number format.");
+            return;
+        }
+
+        if (!passportExpiry ||
+            new Date(passportExpiry + "T00:00:00") <= today) {
+            reject("Error: Passport must be valid and unexpired.");
+            return;
+        }
+
+        // Travel information validation
+
+        if (!destination) {
+            reject("Error: Please select destination country.");
+            return;
+        }
+
+        if (!purpose) {
+            reject("Error: Please select travel purpose.");
+            return;
+        }
+
+        if (!travelDate ||
+            new Date(travelDate + "T00:00:00") <= today) {
+            reject("Error: Travel date must be in the future.");
+            return;
+        }
+
+        if (!returnDate ||
+            new Date(returnDate + "T00:00:00") <=
+            new Date(travelDate + "T00:00:00")) {
+            reject("Error: Return date must be after travel date.");
+            return;
+        }
+
+        if (!Number.isFinite(funds) || funds < 50000) {
+            reject("Error: Minimum available funds of INR 50000 required.");
+            return;
+        }
+
+        // Security validation
+
+        if (identity !== "verified") {
+            reject("Error: Identity verification pending.");
+            return;
+        }
+
+        if (documentStatus !== "verified") {
+            reject("Error: Passport document verification pending.");
+            return;
+        }
+
+        if (biometric !== "verified") {
+            reject("Error: Biometric verification pending.");
+            return;
+        }
+
+        if (!otp) {
+            reject("Error: Mobile OTP verification required.");
+            return;
+        }
+
+        if (!declaration) {
+            reject("Error: Applicant declaration is required.");
+            return;
+        }
+
+        // Duplicate application validation
+
+        const applications = JSON.parse(
+            localStorage.getItem("visaApplications") || "[]"
+        );
+
+        const duplicate = applications.some(application =>
+            application.passportNumber === passportNumber &&
+            application.destination === destination
+        );
+
+        if (duplicate) {
+            reject("Error: Duplicate visa application.");
+            return;
+        }
+
+        applications.push({
+            passportNumber: passportNumber,
+            destination: destination,
+            applicantName: name,
+            submittedAt: new Date().toISOString()
+        });
+
+        localStorage.setItem(
+            "visaApplications",
+            JSON.stringify(applications)
+        );
+
+        result.className = "success";
+        result.textContent =
+            "SUCCESS: Visa application submitted successfully! (Demo)";
+
+    });
+
+</script>
+
+</body>
+</html>

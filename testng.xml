@@ -1,0 +1,25 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+
+<suite name="Form Validation Automation Suite" verbose="2">
+
+    <test name="Complete Application Testing">
+
+        <classes>
+
+            <class name="com.varun.automation.DashboardTest"/>
+
+            <class name="com.varun.automation.BankLoanTest"/>
+
+            <class name="com.varun.automation.UniversityAdmissionTest"/>
+
+            <class name="com.varun.automation.VisaApplicationTest"/>
+
+            <class name="com.varun.automation.PassportApplicationTest"/>
+
+            <class name="com.varun.automation.RegistrationTest"/>
+
+        </classes>
+
+    </test>
+
+</suite>

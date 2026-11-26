@@ -1,0 +1,253 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>University Admission Application</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef2f7;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 550px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            color: #17365d;
+        }
+
+        label {
+            display: block;
+            margin-top: 14px;
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 6px;
+            box-sizing: border-box;
+        }
+
+        .checkbox {
+            width: auto;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 20px;
+            background: #174ea6;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        #result {
+            margin-top: 18px;
+            font-weight: bold;
+        }
+
+        .success {
+            color: green;
+        }
+
+        .error {
+            color: red;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>University Admission Application</h2>
+
+    <form id="admissionForm" novalidate>
+
+        <label>Student Name</label>
+        <input type="text" id="studentName"
+               placeholder="Enter full name">
+
+        <label>Email Address</label>
+        <input type="text" id="email"
+               placeholder="Enter email">
+
+        <label>Mobile Number</label>
+        <input type="text" id="phone"
+               maxlength="10" placeholder="10 digit mobile">
+
+        <label>Date of Birth</label>
+        <input type="date" id="dob">
+
+        <label>12th Percentage</label>
+        <input type="number" id="marks"
+               placeholder="Enter percentage">
+
+        <label>Select Course</label>
+        <select id="course">
+            <option value="">Select Course</option>
+            <option value="B.Tech CSE">B.Tech CSE</option>
+            <option value="BCA">BCA</option>
+            <option value="BBA">BBA</option>
+            <option value="B.Sc">B.Sc</option>
+        </select>
+
+        <label>Document Verification</label>
+        <select id="documentStatus">
+            <option value="pending">Not Verified</option>
+            <option value="verified">Verified (Demo)</option>
+        </select>
+
+        <label>
+            <input type="checkbox" id="emailVerified"
+                   class="checkbox">
+            Email Verified (Demo)
+        </label>
+
+        <label>
+            <input type="checkbox" id="otpVerified"
+                   class="checkbox">
+            Mobile OTP Verified (Demo)
+        </label>
+
+        <button type="submit">
+            Submit Admission Application
+        </button>
+
+    </form>
+
+    <div id="result" role="alert"
+         aria-live="polite"></div>
+
+</div>
+
+<script>
+
+    const form = document.getElementById("admissionForm");
+    const result = document.getElementById("result");
+
+    form.addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        const name =
+            document.getElementById("studentName").value.trim();
+
+        const email =
+            document.getElementById("email").value.trim();
+
+        const phone =
+            document.getElementById("phone").value.trim();
+
+        const dob =
+            document.getElementById("dob").value;
+
+        const marks =
+            Number(document.getElementById("marks").value);
+
+        const course =
+            document.getElementById("course").value;
+
+        const documentStatus =
+            document.getElementById("documentStatus").value;
+
+        const emailVerified =
+            document.getElementById("emailVerified").checked;
+
+        const otpVerified =
+            document.getElementById("otpVerified").checked;
+
+        function reject(message) {
+            result.className = "error";
+            result.textContent = message;
+        }
+
+        if (!/^[A-Za-z][A-Za-z .'-]{2,59}$/.test(name)) {
+            reject("Error: Enter a valid student name.");
+            return;
+        }
+
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            reject("Error: Invalid email address.");
+            return;
+        }
+
+        if (!/^[6-9][0-9]{9}$/.test(phone)) {
+            reject("Error: Invalid mobile number.");
+            return;
+        }
+
+        if (!dob || new Date(dob) >= new Date()) {
+            reject("Error: Enter a valid date of birth.");
+            return;
+        }
+
+        if (!Number.isFinite(marks) || marks < 0 || marks > 100) {
+            reject("Error: Enter valid 12th percentage.");
+            return;
+        }
+
+        if (marks < 50) {
+            reject("Error: Minimum 50% marks required.");
+            return;
+        }
+
+        if (!course) {
+            reject("Error: Please select a course.");
+            return;
+        }
+
+        if (documentStatus !== "verified") {
+            reject("Error: Document verification pending.");
+            return;
+        }
+
+        if (!emailVerified) {
+            reject("Error: Email verification required.");
+            return;
+        }
+
+        if (!otpVerified) {
+            reject("Error: Mobile OTP verification required.");
+            return;
+        }
+
+        const existingApplications =
+            JSON.parse(localStorage.getItem("admissionEmails") || "[]");
+
+        if (existingApplications.includes(email.toLowerCase())) {
+            reject("Error: Duplicate admission application.");
+            return;
+        }
+
+        existingApplications.push(email.toLowerCase());
+
+        localStorage.setItem(
+            "admissionEmails",
+            JSON.stringify(existingApplications)
+        );
+
+        result.className = "success";
+
+        result.textContent =
+            "SUCCESS: Admission application submitted successfully! (Demo)";
+
+    });
+
+</script>
+
+</body>
+</html>

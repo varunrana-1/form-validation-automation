@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Passport Application Form</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef2f7;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.12);
+        }
+
+        h2 {
+            text-align: center;
+            color: #17365d;
+        }
+
+        label {
+            display: block;
+            margin-top: 14px;
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 11px;
+            margin-top: 6px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        .checkbox {
+            width: auto;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            margin-top: 22px;
+            background: #174ea6;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        #result {
+            margin-top: 18px;
+            font-weight: bold;
+        }
+
+        .success {
+            color: green;
+        }
+
+        .error {
+            color: red;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Passport Application Form</h2>
+
+    <form id="passportForm" novalidate>
+
+        <label>Applicant Full Name</label>
+        <input type="text" id="applicantName"
+               placeholder="Enter full name">
+
+        <label>Email Address</label>
+        <input type="email" id="email"
+               placeholder="example@email.com">
+
+        <label>Mobile Number</label>
+        <input type="text" id="phone"
+               maxlength="10"
+               placeholder="10 digit mobile number">
+
+        <label>Date of Birth</label>
+        <input type="date" id="dob">
+
+        <label>Gender</label>
+        <select id="gender">
+            <option value="">Select gender</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+            <option value="Other">Other</option>
+        </select>
+
+        <label>Nationality</label>
+        <select id="nationality">
+            <option value="">Select nationality</option>
+            <option value="Indian">Indian</option>
+            <option value="Other">Other</option>
+        </select>
+
+        <label>Aadhaar Number (Demo)</label>
+        <input type="text" id="aadhaar"
+               maxlength="12"
+               placeholder="12 digit demo number">
+
+        <label>PAN Number (Optional)</label>
+        <input type="text" id="pan"
+               maxlength="10"
+               placeholder="ABCDE1234F">
+
+        <label>Residential Address</label>
+        <input type="text" id="address"
+               placeholder="Enter complete address">
+
+        <label>City</label>
+        <input type="text" id="city"
+               placeholder="Enter city">
+
+        <label>State</label>
+        <input type="text" id="state"
+               placeholder="Enter state">
+
+        <label>PIN Code</label>
+        <input type="text" id="pincode"
+               maxlength="6"
+               placeholder="6 digit PIN code">
+
+        <label>Passport Type</label>
+        <select id="passportType">
+            <option value="">Select passport type</option>
+            <option value="Normal">Normal</option>
+            <option value="Tatkal">Tatkal</option>
+        </select>
+
+        <label>Identity Verification</label>
+        <select id="identityStatus">
+            <option value="pending">Not Verified</option>
+            <option value="verified">Verified (Demo)</option>
+        </select>
+
+        <label>Address Document Verification</label>
+        <select id="documentStatus">
+            <option value="pending">Not Verified</option>
+            <option value="verified">Verified (Demo)</option>
+        </select>
+
+        <label>Biometric Verification</label>
+        <select id="biometricStatus">
+            <option value="pending">Not Verified</option>
+            <option value="verified">Verified (Demo)</option>
+        </select>
+
+        <label>
+            <input type="checkbox" id="otpVerified"
+                   class="checkbox">
+            Mobile OTP Verified (Demo)
+        </label>
+
+        <label>
+            <input type="checkbox" id="declaration"
+                   class="checkbox">
+            I confirm that the information provided is correct.
+        </label>
+
+        <button type="submit">Submit Passport Application</button>
+
+    </form>
+
+    <div id="result" role="alert" aria-live="polite"></div>
+
+</div>
+
+<script>
+
+    const form = document.getElementById("passportForm");
+    const result = document.getElementById("result");
+
+    form.addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        const name = document.getElementById("applicantName").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const phone = document.getElementById("phone").value.trim();
+        const dob = document.getElementById("dob").value;
+        const gender = document.getElementById("gender").value;
+        const nationality = document.getElementById("nationality").value;
+        const aadhaar = document.getElementById("aadhaar").value.trim();
+        const pan = document.getElementById("pan").value.trim().toUpperCase();
+        const address = document.getElementById("address").value.trim();
+        const city = document.getElementById("city").value.trim();
+        const state = document.getElementById("state").value.trim();
+        const pincode = document.getElementById("pincode").value.trim();
+        const passportType = document.getElementById("passportType").value;
+
+        const identity = document.getElementById("identityStatus").value;
+        const documents = document.getElementById("documentStatus").value;
+        const biometric = document.getElementById("biometricStatus").value;
+
+        const otp = document.getElementById("otpVerified").checked;
+        const declaration = document.getElementById("declaration").checked;
+
+        function reject(message) {
+            result.className = "error";
+            result.textContent = message;
+        }
+
+        if (!/^[A-Za-z][A-Za-z .'-]{2,59}$/.test(name)) {
+            reject("Error: Enter a valid applicant name.");
+            return;
+        }
+
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            reject("Error: Invalid email address.");
+            return;
+        }
+
+        if (!/^[6-9][0-9]{9}$/.test(phone)) {
+            reject("Error: Invalid mobile number.");
+            return;
+        }
+
+        if (!dob || new Date(dob) >= new Date(new Date().toDateString())) {
+            reject("Error: Enter a valid date of birth.");
+            return;
+        }
+
+        if (!gender) {
+            reject("Error: Please select gender.");
+            return;
+        }
+
+        if (nationality !== "Indian") {
+            reject("Error: Indian nationality is required for this demo.");
+            return;
+        }
+
+        if (!/^[0-9]{12}$/.test(aadhaar)) {
+            reject("Error: Invalid Aadhaar number format.");
+            return;
+        }
+
+        if (pan && !/^[A-Z]{5}[0-9]{4}[A-Z]$/.test(pan)) {
+            reject("Error: Invalid PAN number format.");
+            return;
+        }
+
+        if (address.length < 10) {
+            reject("Error: Enter a complete residential address.");
+            return;
+        }
+
+        if (!/^[A-Za-z ]{2,50}$/.test(city)) {
+            reject("Error: Enter a valid city.");
+            return;
+        }
+
+        if (!/^[A-Za-z ]{2,50}$/.test(state)) {
+            reject("Error: Enter a valid state.");
+            return;
+        }
+
+        if (!/^[0-9]{6}$/.test(pincode)) {
+            reject("Error: Invalid PIN code.");
+            return;
+        }
+
+        if (!passportType) {
+            reject("Error: Please select passport type.");
+            return;
+        }
+
+        if (identity !== "verified") {
+            reject("Error: Identity verification pending.");
+            return;
+        }
+
+        if (documents !== "verified") {
+            reject("Error: Address document verification pending.");
+            return;
+        }
+
+        if (biometric !== "verified") {
+            reject("Error: Biometric verification pending.");
+            return;
+        }
+
+        if (!otp) {
+            reject("Error: Mobile OTP verification required.");
+            return;
+        }
+
+        if (!declaration) {
+            reject("Error: Applicant declaration is required.");
+            return;
+        }
+
+        result.className = "success";
+        result.textContent =
+            "SUCCESS: Passport application submitted successfully! (Demo)";
+
+    });
+
+</script>
+
+</body>
+</html>
